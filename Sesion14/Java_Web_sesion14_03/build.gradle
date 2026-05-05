@@ -1,0 +1,48 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.0.5'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.re'
+version = '0.0.1-SNAPSHOT'
+description = 'session14_03'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 1. Thư viện Web (Để dùng @Controller, @PostMapping, @RequestParam)
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // 2. Thư viện làm giao diện HTML (Thymeleaf)
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+
+    // 3. [QUAN TRỌNG]: Spring Data JPA (Để dùng @Entity, @Lock, @Transactional)
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // 4. Driver kết nối MySQL
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+    // 5. Lombok (Để dùng @Getter, @Setter, @RequiredArgsConstructor)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // 6. DevTools để tự động reload server khi sửa code
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    // Thư viện Test mặc định
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
